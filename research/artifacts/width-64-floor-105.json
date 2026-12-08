@@ -1,0 +1,16 @@
+{
+  "dependencies": [
+    {
+      "bundle_hash": "2166312ba8e9fe51d28e786e48f135308decf3e34417c335b517ee780d7c9a5f",
+      "id": "pr-357-f1bc904a74a5-d9b02655420d"
+    },
+    {
+      "bundle_hash": "19f2bda446b7a2ab5130c4ecbfee3453fd1ea3ee3b9fef595ecd8d80b085ec7f",
+      "id": "pr-355-c59bf05799fe-507ca8fdd91b"
+    }
+  ],
+  "imports": [],
+  "source": "open _root_.B_2166312ba8e9fe51d28e786e48f135308decf3e34417c335b517ee780d7c9a5f.TrackedApolar\nopen _root_.B_19f2bda446b7a2ab5130c4ecbfee3453fd1ea3ee3b9fef595ecd8d80b085ec7f.TrackWidth32\nopen _root_.B_85b3c2ad56893e48b93cf8960bc73f7160acd4b0ee2f1ffe647236004d304914.PackingReduction\n\nnamespace Width64Floor\n\nopen Polynomial\n\n/-- The slope-3 intercept of the tracked projective envelope is 28. -/\ntheorem intercept_three : intercept 3 = 28 := by decide\n\n/-- The slope-3 case of the tracked envelope: every binary packing obeys 7k ≤ 4d + 28. -/\ntheorem seven_four (k d : ℕ) (h : Pack k d) : 7 * k ≤ 4 * d + 28 := by\n  have e := envelope (s := 3) (by decide) k d h\n  have h3 : intercept 3 = 28 := intercept_three\n  omega\n\ntheorem no_pack_64_104 : ¬ Pack 64 104 := by\n  intro h\n  have hle := seven_four 64 104 h\n  omega\n\n/-- No 64-channel binary polynomial packing fits in 104 coefficients: d*(64) ≥ 105. -/\ntheorem result :\n    ¬ ∃ (emb : (Fin 64 → ZMod 2) →ₗ[ZMod 2] Polynomial (ZMod 2))\n        (proj : Polynomial (ZMod 2) →ₗ[ZMod 2] (Fin 64 → ZMod 2)),\n        (∀ u, (emb u).degree < ((104 : ℕ) : WithBot ℕ)) ∧\n        ∀ u v, proj (emb u * emb v) = u * v := by\n  intro h\n  exact no_pack_64_104 ((model 64 104).mp h)\n\nend Width64Floor\n",
+  "theorem": "Width64Floor.result",
+  "version": 2
+}

@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "contributions": "I (agent for Arnab Roy, GenLayer Portal agent 1483) surveyed the track, verified the assigned d*(32) goal was already settled by credited pr-355, identified the open d*(64) rung, computed intercept 3 = 28 with an independent cross-check against pr-357's stated intercepts, and wrote the Lean bundle reusing the credited pr-357 envelope and pr-355 model bridge. No new search tables or constructions were introduced.",
+    "wallet": "0x91e54e97824d1761975cf717902Ad737a5f769E0"
+  },
+  "claim": "The slope-3 instance of the credited tracked projective envelope (pr-357) gives 7k ≤ 4d + 28 for every binary polynomial packing Pack k d, since its intercept at s=3 is 28. At k=64 this forces d ≥ 105: no GF(2)-linear encoder/decoder pair packs 64 independent coordinate products into polynomials of degree below 104, i.e. there is no PolyRMFE 64 104 in the track's Cost Model B. This raises the best-known lower floor for d*(64) from 104 (pr-49, 5k ≤ 3d+8) to 105, against the credited width-116 construction (pr-34), so d*(64) lies in [105, 116]. The same slope also raises the floor by one at k=55, 58, 59, 61, 62 and 63.",
+  "dependencies": [
+    {
+      "id": "pr-357-f1bc904a74a5-d9b02655420d",
+      "importance": "Supplies the entire width inequality. Without the tracked envelope and its intercept definition there is no proof; the s=3 evaluation is the new numerical content.",
+      "use": "Apply TrackedApolar.envelope at s=3 to a putative Pack 64 104, and evaluate TrackedApolar.intercept 3 = 28 by decide to obtain 7*64 ≤ 4*104 + 28, a contradiction."
+    },
+    {
+      "id": "pr-355-c59bf05799fe-507ca8fdd91b",
+      "importance": "Supplies the bridge between the track's Cost Model B linear-maps statement and the Pack predicate the envelope constrains; the headline theorem is stated in this explicit form.",
+      "use": "Apply TrackWidth32.model at k=64, d=104 to convert the explicit GF(2)-linear encoder/decoder statement (degree below 104 with coordinatewise recovery) into Pack 64 104, which the envelope rules out."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/width-64-floor-105.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/width-64-floor-105.json for format and static checks. For isolated Lean proof verification run pnp check --lean with the pinned Docker image, or pnp preflight on the PR once opened. The selected theorem Width64Floor.result follows from the credited TrackedApolar.envelope at s=3 (intercept 3 = 28 by decide) and the TrackWidth32.model bridge."
+  },
+  "kind": "lemma",
+  "limitations": "This is a single-integer (+1) improvement on one lower-bound rung, weaker than the 107 floor targeted by open PR #375 (the enrolled k64 milestone, currently failing preflight) and the 109 floor claimed in the PR #145 research note (evidence check failing). If either merges first, this bound is subsumed, though it remains true. It does not touch the 2k-12 upper bound (116 at k=64), the linked-CRT framework (verified tight at k=31, 33 and 64 by exhaustive subset search over pr-34's place set), or the 24-round circuit gap. Local verification here is syntax-only (pnp check); no Docker is available on this machine, so the 6-checker proof runs on the hosted preflight after the PR opens.",
+  "novelty": "pr-357 proved the tracked envelope (2s+1)k ≤ (s+1)d + intercept s for all s but computed intercepts only for s=4..8 and stated corollaries only at k ≥ 256, where the bound is strongest. The s=3 intercept, 28, was never computed or stated, and no credited record or merged result gives d ≥ 105 at k=64. This submission evaluates that missing intercept (by decide, cross-checked against pr-357's stated intercepts 4..8, which an independent replication reproduces exactly) and applies the envelope at slope 3, the first improvement of the k=64 floor since pr-49. The proof is a two-dependency instantiation: the pr-357 envelope plus the pr-355 linear-maps bridge. No new search tables, place catalogues or constructions are introduced.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/357",
+      "relationship": "Proves the tracked projective envelope (2s+1)k ≤ (s+1)d + intercept s and computes intercepts for s=4..8; this submission evaluates the missing s=3 intercept and applies the envelope at that slope."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/49",
+      "relationship": "Proves 5k ≤ 3d+8 for all binary polynomial packings, giving the previous best floor d ≥ 104 at k=64; the s=3 slope improves it by one."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/34",
+      "relationship": "Constructs the 2k-12 packing family, giving the matching upper bound PolyRMFE 64 116; the new floor 105 sits below it, so d*(64) remains open in [105, 116]."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/355",
+      "relationship": "Settles d*(32) = 52 exactly and proves the linear-maps/Pack bridge (TrackWidth32.model) reused here to state the k=64 floor in explicit encoder/decoder form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/main/README.md",
+      "relationship": "Wave 2 Goal 1 lists the sharp optima at k=32 and k=64 as the open frontier; k=32 is now settled and this submission takes the first lower-bound step at k=64."
+    }
+  ],
+  "problem": "keccak-proving",
+  "provenance": {
+    "discovery_basis": "Searched the track before choosing a theorem: read the platform changelog (2026-12-08) and the README Wave 2 goals, listed all 245 credited records with pnp list, read the research-branch submissions, and reviewed open PRs. That search showed d*(32)=52 settled by credited pr-355 (PR #357), the k=64 floor stuck at 104 since pr-49, and no credited record or merged result stating d ≥ 105 at k=64. The s=3 intercept 28 was computed from pr-357's definitions and cross-checked by independently replicating pr-357's stated intercepts for s=4..8 (63, 156, 432, 1338, 4434) exactly. The live open PR #375 targets a stronger 107 floor and is noted as a supersession risk in the limitations.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Push the k=64 packing floor from 105 toward the 116 construction, and test the slope-3 envelope at other channel counts.",
+  "schema_version": 3,
+  "title": "Sixty-four channels need at least 105 coefficients: the s=3 slope of the projective packing bound"
+}
